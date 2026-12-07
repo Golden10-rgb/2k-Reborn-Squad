@@ -213,5 +213,73 @@ document.getElementById('feedList').innerHTML=filtered.map(p=>{let vurl=p.videoK
 document.getElementById('myPosts').innerHTML=posts.filter(p=>p.uid===me.uid).map(p=>`<div style="padding:10px;border-bottom:1px solid #eee">📝 <b>${p.name}</b><br>${p.text}<br>❤️ ${p.likes||0} Likes ${p.videoKey?'🎬 Video saved - will not delete 💾':''}</div>`).join('')||'<p style="color:#888">😢 You have no posts yet</p>';document.getElementById('myFriends').innerHTML=friends.filter(f=>f.me===me.uid).map(f=>{let u=users.find(x=>x.uid===f.friend);return u?`<div style="padding:8px;border-bottom:1px solid #eee">👤 <b>${u.name}</b> - 🆔 UID: ${u.uid}</div>`:''}).join('')||'<p style="color:#888">😢 No friends yet</p>';document.getElementById('suggestedFriends').innerHTML=users.filter(u=>u.uid!==me.uid).slice(0,5).map(u=>`<div class="flex-between" style="padding:10px;border-bottom:1px solid #eee"><div><b>👤 ${u.name}</b> ${verifiedHTML(u)}<div style="font-size:12px;color:#888">🆔 UID: ${u.uid} - ⭐ ${u.pts} pts</div>${tiktokHTML(u)}</div><button class="small" onclick="addFriend('${u.uid}')">➕ Add</button></div>`).join('')||'😢 No users yet';document.getElementById('notifList').innerHTML=notifs.slice(0,10).map(n=>`<div style="padding:10px;border-bottom:1px solid #eee">🔔 ${n.text}<div style="font-size:11px;color:#888">${n.time}</div></div>`).join('')||'<p style="color:#888">😢 No notifications</p>';document.getElementById('liveStatusBadge').innerText=liveState.isLive?'🔴 LIVE':'⚫ OFFLINE';document.getElementById('liveHost').innerText=liveState.isLive?'🎤 Host: '+liveState.host:'🎤 Host: No one is Live now';document.getElementById('liveViewers').innerText=(liveState.viewers||0)+' viewers';document.getElementById('liveLikeCount').innerText=liveState.likes||0;document.getElementById('liveGiftCount').innerText=liveState.giftCount||0;document.getElementById('liveCoinCount').innerText=liveState.giftCoins||0;document.getElementById('myCoinsText').innerText=me.coins||0;document.getElementById('liveChatBox').innerHTML=liveChats.slice(-12).map(c=>`<div class="tiktok-comment">💬 <b>${c.name}</b>: ${c.text}</div>`).join('')||'<div class="tiktok-comment">😢 No comments yet.</div>';document.getElementById('shopList').innerHTML=`<div style="padding:12px;border:1px solid #eee;border-radius:12px;margin-top:10px">📢 <b>Shoutout - 50 pts ⭐</b><button onclick="buyReward('Shoutout',50)">🛍️ Buy - 50 pts</button></div><div style="padding:12px;border:1px solid #eee;border-radius:12px;margin-top:10px">👑 <b>VIP Badge - 200 pts ⭐</b><button onclick="buyReward('VIP Badge',200)">🛍️ Buy - 200 pts</button></div>`;document.getElementById('myRewards').innerHTML=rewards.filter(r=>r.by===me.uid).map(r=>`<div style="padding:10px;border-bottom:1px solid #eee">🎁 <b>${r.name}</b> - ${r.time}</div>`).join('')||'<p style="color:#888">😢 No rewards yet</p>';document.getElementById('myGifts').innerHTML=gifts.filter(g=>g.fromUid===me.uid).map(g=>`<div style="padding:10px;border-bottom:1px solid #eee">🎁 <b>${g.gift}</b> - 🪙 ${g.cost} Coins to ${g.to}</div>`).join('')||'<p style="color:#888">😢 No gifts sent yet.</p>';document.getElementById('tourList').innerHTML=tours.map(t=>`<div style="padding:10px;border-bottom:1px solid #eee">🏆 <b>${t.team}</b> by ${t.name}</div>`).join('')||'<p style="color:#888">😢 No teams yet.</p>';let sorted=[...users].sort((a,b)=>b.pts-a.pts);document.getElementById('topList').innerHTML=sorted.slice(0,10).map((u,i)=>`<div style="padding:10px;border-bottom:1px solid #eee">${i===0?'🥇':i===1?'🥈':i===2?'🥉':'🏅'} ${i+1}. <b>${u.name}</b> ${verifiedHTML(u)} - ⭐ ${u.pts} pts - 🆔 UID: ${u.uid} ${tiktokHTML(u)}</div>`).join('')||'😢 No users yet';document.getElementById('shoutout').innerHTML=sorted[0]?`📢 <b>Top 1 Today: 🏆 ${sorted[0].name} - ⭐ ${sorted[0].pts} points!</b>`:'😢 No shoutout yet';document.getElementById('ownerStatus').innerText=isOwner()?'👑 You are logged in as Owner. ✅':'👤 You are not the owner.';let ot=document.getElementById('ownerTools');if(ot)ot.classList.toggle('hidden',!isOwner());document.getElementById('allUsers').innerHTML=users.map(u=>`<div style="padding:10px;border-bottom:1px solid #eee">👤 <b>${u.name}</b> ${verifiedHTML(u)} - 🆔 UID: ${u.uid} - ⭐ ${u.pts} pts</div>`).join('')||'😢 No users';document.getElementById('liveEarnings').innerHTML='<p>🎁 Total Gifts: '+(liveState.giftCount||0)+' | 🪙 Total Coins: '+(liveState.giftCoins||0)+'</p>'+gifts.map(g=>`<div style="padding:8px;border-bottom:1px solid #eee">🎁 <b>${g.from}</b> sent ${g.gift} - 🪙 ${g.cost} Coins</div>`).join('');document.getElementById('liveRequests').innerHTML=liveRequests.map(r=>`<div style="padding:10px;border-bottom:1px solid #eee">🙋 <b>${r.name}</b> 🆔 UID: ${r.uid} <button class="small" onclick="document.getElementById('livePermUid').value='${r.uid}';giveLivePermission()">✅ Approve</button></div>`).join('')||'<p style="color:#888">😢 No Live requests</p>';renderChats();renderGeneralChat();applyWall('general');applyWall('private');}catch(err){console.log(err);}}
 try{if(me){document.getElementById('authScreen').classList.add('hidden');document.getElementById('mainApp').classList.remove('hidden');document.getElementById('bottomNav').classList.remove('hidden');preloadMedia();renderAll();}}catch(e){document.getElementById('authScreen').classList.remove('hidden');}
 </script>
+  <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, updateProfile } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+import { getFirestore, doc, setDoc, addDoc, collection, serverTimestamp, query, orderBy, onSnapshot, updateDoc, arrayUnion, arrayRemove } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBhUwGjEj4jwdVt7XZS9mZLonRBSxr1I1Y",
+  authDomain: "k-reborn-4de78.firebaseapp.com",
+  projectId: "k-reborn-4de78",
+  storageBucket: "k-reborn-4de78.firebasestorage.app",
+  messagingSenderId: "490975829020",
+  appId: "1:490975829020:web:e3654a72835820926a13d9",
+  measurementId: "G-H41BKN61Q9"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+window.currentUser = null;
+
+onAuthStateChanged(auth, (user) => {
+  window.currentUser = user;
+  console.log(user ? "Logged in: " + user.email : "Logged out");
+});
+
+window.signupUser = async (name, email, password) => {
+  const cred = await createUserWithEmailAndPassword(auth, email, password);
+  await updateProfile(cred.user, { displayName: name });
+  await setDoc(doc(db, "users", cred.user.uid), {
+    name, email, createdAt: serverTimestamp()
+  });
+  return cred.user;
+};
+
+window.loginUser = async (email, password) => {
+  const cred = await signInWithEmailAndPassword(auth, email, password);
+  return cred.user;
+};
+
+window.logoutUser = async () => await signOut(auth);
+
+window.createPost = async (text) => {
+  if (!auth.currentUser) throw new Error("Login first");
+  return await addDoc(collection(db, "posts"), {
+    text,
+    uid: auth.currentUser.uid,
+    name: auth.currentUser.displayName || "User",
+    likes: [],
+    createdAt: serverTimestamp()
+  });
+};
+
+window.listenPosts = (callback) => {
+  const q = query(collection(db, "posts"), orderBy("createdAt", "desc"));
+  return onSnapshot(q, (snap) => {
+    const posts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    callback(posts);
+  });
+};
+
+window.toggleLike = async (postId, liked) => {
+  if (!auth.currentUser) throw new Error("Login first");
+  await updateDoc(doc(db, "posts", postId), {
+    likes: liked ? arrayRemove(auth.currentUser.uid) : arrayUnion(auth.currentUser.uid)
+  });
+};
+</script>
 </body>
 </html>
